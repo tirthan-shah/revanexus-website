@@ -260,3 +260,7 @@ h3{font-size:1.15rem;font-weight:700}
 .hero-inner>*,.why>*,.contact-grid>*,.panel>*{min-width:0}
 @media (max-width:980px){.hero-inner,.why,.contact-grid,.panel.active{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.hero h1{font-size:2.05rem}.mock-kpis{grid-template-columns:1fr 1fr}.mock-kpis div:last-child{grid-column:span 2}}
+
+/* outline Instagram icon */
+.socials svg.ig{fill:none;stroke:#fff;stroke-width:2}
+.socials svg.ig .dot{fill:#fff;stroke:none}
