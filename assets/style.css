@@ -264,3 +264,21 @@ h3{font-size:1.15rem;font-weight:700}
 /* outline Instagram icon */
 .socials svg.ig{fill:none;stroke:#fff;stroke-width:2}
 .socials svg.ig .dot{fill:#fff;stroke:none}
+
+/* country picker with real flags */
+.cfield{display:grid;gap:6px}.clabel{font-weight:600;font-size:.9rem}
+.cpick{position:relative}
+.cpick-btn{font:inherit;font-weight:500;width:100%;display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--bg-alt);color:var(--ink);cursor:pointer;text-align:left;transition:.25s}
+.cpick-btn:focus,.cpick.open .cpick-btn{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(31,95,230,.12)}
+.cpick .flag{width:24px;height:18px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.08);flex:none}
+.cpick-name{flex:1}
+.cpick .caret{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
+.cpick.open .caret{transform:rotate(180deg)}
+.cpick-pop{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:8px}
+.cpick-pop .cpick-q{margin-bottom:6px;padding:10px 12px}
+.cpick-list{list-style:none;margin:0;padding:0;max-height:260px;overflow-y:auto}
+.cpick-list li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;font-weight:500}
+.cpick-list li:hover,.cpick-list li.act{background:var(--bg-alt)}
+.cpick-list li[aria-selected="true"]{color:var(--blue);font-weight:700}
+.cpick-list .sep{height:1px;background:var(--line);margin:6px 4px;padding:0;pointer-events:none}
+.cpick-list .none{color:var(--muted);cursor:default}

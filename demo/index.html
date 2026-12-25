@@ -66,6 +66,7 @@
       <a href="./">Live Demos</a>
       <a href="../#contact" class="btn btn-sm">Free Demo</a>
     </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -188,5 +189,18 @@
     <p><a href="../">revanexus.com</a> · <a href="mailto:sales@revanexus.com">sales@revanexus.com</a> · India +91 70410 24961 · UAE +971 50 421 6064</p>
   </div>
 </footer>
+<script>
+(() => {
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 30);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const burger = document.getElementById("burger"), links = document.getElementById("navLinks");
+  burger.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    burger.classList.toggle("open", open); burger.setAttribute("aria-expanded", open);
+  });
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { links.classList.remove("open"); burger.classList.remove("open"); }));
+})();
+</script>
 </body>
 </html>

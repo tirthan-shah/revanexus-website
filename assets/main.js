@@ -103,6 +103,47 @@
     addEventListener("resize", resize); resize(); draw();
   }
 
+
+  /* country picker: every country, real flag images */
+  (function () {
+    const root = document.getElementById("cpick"); if (!root) return;
+    const CODES = "AF AX AL DZ AS AD AO AI AQ AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BQ BA BW BR IO BN BG BF BI CV KH CM CA KY CF TD CL CN CX CC CO KM CG CD CK CR CI HR CU CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FK FO FJ FI FR GF PF GA GM GE DE GH GI GR GL GD GP GU GT GG GN GW GY HT VA HN HK HU IS IN ID IR IQ IE IM IL IT JM JP JE JO KZ KE KI KP KR XK KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MQ MR MU YT MX FM MD MC MN ME MS MA MZ MM NA NR NP NL NC NZ NI NE NG NU NF MK MP NO OM PK PW PS PA PG PY PE PH PN PL PT PR QA RE RO RU RW BL SH KN LC MF PM VC WS SM ST SA SN RS SC SL SG SX SK SI SB SO ZA GS SS ES LK SD SR SJ SE CH SY TW TJ TZ TH TL TG TK TO TT TN TR TM TC TV UG UA AE GB US UM UY UZ VU VE VN VG VI WF EH YE ZM ZW".split(" ");
+    const TOP = ["IN", "AE", "SA", "QA", "OM", "BH", "KW"];
+    let dn = null; try { dn = new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) {}
+    const name = c => (dn && dn.of(c)) || c;
+    const flag = c => `https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/${c.toLowerCase()}.svg`;
+    const rest = CODES.filter(c => !TOP.includes(c)).sort((a, b) => name(a).localeCompare(name(b)));
+    const btn = root.querySelector(".cpick-btn"), pop = root.querySelector(".cpick-pop"),
+          q = root.querySelector(".cpick-q"), list = root.querySelector(".cpick-list"),
+          hid = root.querySelector('input[type="hidden"]');
+    let cur = "IN", act = -1;
+    function render(filter) {
+      const f = (filter || "").trim().toLowerCase();
+      const pick = arr => arr.filter(c => !f || name(c).toLowerCase().includes(f) || c.toLowerCase() === f);
+      const top = pick(TOP), others = pick(rest);
+      const row = c => `<li role="option" data-c="${c}" aria-selected="${c === cur}"><img class="flag" loading="lazy" src="${flag(c)}" alt="">${name(c)}</li>`;
+      list.innerHTML = top.map(row).join("") + (top.length && others.length ? '<li class="sep" aria-hidden="true"></li>' : "") +
+        others.map(row).join("") + (!top.length && !others.length ? '<li class="none">No country found</li>' : "");
+      act = -1;
+    }
+    function open() { render(""); pop.hidden = false; root.classList.add("open"); btn.setAttribute("aria-expanded", "true"); q.value = ""; setTimeout(() => q.focus(), 0);
+      const s = list.querySelector('[aria-selected="true"]'); s && s.scrollIntoView({ block: "nearest" }); }
+    function close() { pop.hidden = true; root.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+    function choose(c) { cur = c; hid.value = name(c); btn.querySelector(".flag").src = flag(c); btn.querySelector(".cpick-name").textContent = name(c); close(); btn.focus(); }
+    btn.addEventListener("click", () => pop.hidden ? open() : close());
+    q.addEventListener("input", () => render(q.value));
+    list.addEventListener("click", e => { const li = e.target.closest("li[data-c]"); li && choose(li.dataset.c); });
+    q.addEventListener("keydown", e => {
+      const items = [...list.querySelectorAll("li[data-c]")];
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); act = Math.max(0, Math.min(items.length - 1, act + (e.key === "ArrowDown" ? 1 : -1)));
+        items.forEach((li, i) => li.classList.toggle("act", i === act)); items[act] && items[act].scrollIntoView({ block: "nearest" }); }
+      else if (e.key === "Enter") { e.preventDefault(); const li = items[act >= 0 ? act : 0]; li && choose(li.dataset.c); }
+      else if (e.key === "Escape") { close(); btn.focus(); }
+    });
+    document.addEventListener("click", e => { if (!root.contains(e.target)) close(); });
+    window.__countryCode = () => cur;
+  })();
+
   /* contact form → WhatsApp or email (no server needed) */
   const form = document.getElementById("cform");
   let via = "wa";
@@ -111,7 +152,8 @@
     e.preventDefault();
     const f = new FormData(form);
     const text = `Hi Tirthan, I'd like a free ERPNext demo.\n\nName: ${f.get("name")}\nCompany: ${f.get("company") || "-"}\nCountry: ${f.get("country")}\n\n${f.get("msg")}`;
-    const num = f.get("country") === "United Arab Emirates" ? "971504216064" : "917041024961";
+    const gcc = ["AE", "SA", "QA", "OM", "BH", "KW"];
+    const num = gcc.includes(window.__countryCode ? window.__countryCode() : "") ? "971504216064" : "917041024961";
     const url = via === "wa"
       ? `https://wa.me/${num}?text=${encodeURIComponent(text)}`
       : `mailto:sales@revanexus.com?subject=${encodeURIComponent("Demo request — " + (f.get("company") || f.get("name")))}&body=${encodeURIComponent(text)}`;
