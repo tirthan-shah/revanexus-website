@@ -282,3 +282,4 @@ h3{font-size:1.15rem;font-weight:700}
 .cpick-list li[aria-selected="true"]{color:var(--blue);font-weight:700}
 .cpick-list .sep{height:1px;background:var(--line);margin:6px 4px;padding:0;pointer-events:none}
 .cpick-list .none{color:var(--muted);cursor:default}
+.foot-social{margin:6px 0}.foot-social a{color:inherit;font-weight:700;text-decoration:none}.foot-social a:hover{text-decoration:underline}
