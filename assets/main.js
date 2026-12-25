@@ -114,7 +114,7 @@
     const num = f.get("country") === "United Arab Emirates" ? "971504216064" : "917041024961";
     const url = via === "wa"
       ? `https://wa.me/${num}?text=${encodeURIComponent(text)}`
-      : `mailto:tirthan@revanexus.com?subject=${encodeURIComponent("Demo request — " + (f.get("company") || f.get("name")))}&body=${encodeURIComponent(text)}`;
+      : `mailto:sales@revanexus.com?subject=${encodeURIComponent("Demo request — " + (f.get("company") || f.get("name")))}&body=${encodeURIComponent(text)}`;
     window.open(url, via === "wa" ? "_blank" : "_self");
   });
 

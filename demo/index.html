@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demo Videos — RevaNexus Technologies</title>
-<meta name="description" content="Short demo videos of Nirmaan (real estate ERP for Indian builders), EstateHub (property management for the UAE) and Society Gate (housing society app), built on ERPNext by RevaNexus Technologies.">
+<title>Live Demos — RevaNexus Technologies</title>
+<meta name="description" content="Live previews of Nirmaan (real estate ERP for Indian builders), EstateHub (property management for the UAE) and Society Gate (housing society app), built on ERPNext by RevaNexus Technologies.">
 <link rel="canonical" href="https://revanexus.com/demo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RevaNexus Technologies">
 <meta property="og:url" content="https://revanexus.com/demo/">
-<meta property="og:title" content="Demo videos — Nirmaan, EstateHub and Society Gate">
-<meta property="og:description" content="See each app in about 2 minutes: real screens, real workflows. Book a free demo with RevaNexus Technologies.">
+<meta property="og:title" content="Live demos — Nirmaan, EstateHub, Healthcare UAE and Society Gate">
+<meta property="og:description" content="Real screens from working systems. Get the full demo on WhatsApp. Book a free demo with RevaNexus Technologies.">
 <meta property="og:image" content="https://revanexus.com/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Demo videos — Nirmaan, EstateHub and Society Gate">
-<meta name="twitter:description" content="See each app in about 2 minutes. Book a free demo with RevaNexus Technologies.">
+<meta name="twitter:title" content="Live demos — Nirmaan, EstateHub, Healthcare UAE and Society Gate">
+<meta name="twitter:description" content="Real screens from working systems. Book a free demo with RevaNexus Technologies.">
 <meta name="twitter:image" content="https://revanexus.com/assets/img/og-image.jpg">
 <meta name="theme-color" content="#0a1f5c">
 <link rel="icon" href="../assets/img/logo-mark.jpg">
@@ -33,7 +33,12 @@
   .demo-jump a:hover{background:rgba(255,255,255,.12)}
   .demo-list{padding:56px 0 24px;background:var(--bg-alt)}
   .demo-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:0 0 36px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;scroll-margin-top:90px}
-  .demo-card video{width:100%;border-radius:12px;background:#0a1f5c;aspect-ratio:16/9;display:block}
+  .gifs{display:grid;gap:14px;align-content:start}
+  .gifs figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0a1f5c;box-shadow:0 10px 30px rgba(10,31,92,.12)}
+  .gifs img{width:100%;display:block}
+  .gifs figcaption{background:#fff;color:var(--ink);font-weight:700;font-size:14px;padding:9px 12px;border-top:1px solid var(--line)}
+  .gif-cta{display:block;text-align:center;background:#e9fbf1;color:#0b7a3e;border:1.5px dashed #25d366;border-radius:12px;padding:11px 14px;font-weight:800;text-decoration:none;font-size:15px}
+  .gif-cta:hover{background:#d6f7e5}
   .demo-card .tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
   .demo-card h2{margin:0 0 8px;font-size:28px;color:var(--ink)}
   .demo-card .who{color:var(--muted);margin:0 0 14px}
@@ -58,7 +63,7 @@
     <nav class="nav-links" id="navLinks">
       <a href="../#services">Services</a>
       <a href="../#apps">Apps</a>
-      <a href="./">Demo Videos</a>
+      <a href="./">Live Demos</a>
       <a href="../#contact" class="btn btn-sm">Free Demo</a>
     </nav>
   </div>
@@ -66,8 +71,8 @@
 
 <section class="demo-hero">
   <div class="wrap">
-    <h1>See the apps in about 2 minutes</h1>
-    <p>Real screens from working systems, built on ERPNext. Watch the one for your business, then book a free demo and we will walk through it with your own way of working.</p>
+    <h1>See the apps in action</h1>
+    <p>Real screens from working systems, built on ERPNext. These are short previews: message us on WhatsApp for the full live demo, walked through with your own way of working.</p>
     <div class="demo-jump">
       <a href="#nirmaan">Nirmaan · Builders (India)</a>
       <a href="#estatehub">EstateHub · Property management (UAE)</a>
@@ -81,9 +86,11 @@
   <div class="wrap">
 
     <article class="demo-card" id="nirmaan">
-      <video controls preload="metadata" playsinline poster="../assets/video/nirmaan-demo.jpg">
-        <source src="../assets/video/nirmaan-demo.mp4" type="video/mp4">
-      </video>
+      <div class="gifs">
+        <figure><img src="../assets/gif/nirmaan-dashboard.gif" alt="Nirmaan Live dashboard: sales, collections, overdue, RERA" loading="lazy"><figcaption>Live dashboard: sales, collections, overdue, RERA</figcaption></figure>
+        <figure><img src="../assets/gif/nirmaan-units.gif" alt="Nirmaan Unit inventory: every flat, live" loading="lazy"><figcaption>Unit inventory: every flat, live</figcaption></figure>
+        <a class="gif-cta" href="https://wa.me/917041024961?text=Hi%2C%20I%20saw%20the%20Nirmaan%20preview%20on%20revanexus.com%20and%20would%20like%20the%20full%20demo" target="_blank" rel="noopener">💬 This is just a preview. Get the full live demo on WhatsApp →</a>
+      </div>
       <div>
         <span class="tag">Real estate &amp; construction · India</span>
         <h2>Nirmaan</h2>
@@ -95,16 +102,18 @@
           <li>Buyer portal, gate security and an AI assistant that answers from your data</li>
         </ul>
         <div class="cta">
-          <a class="btn btn-glow" href="https://wa.me/917041024961?text=Hi%20Tirthan%2C%20I%20watched%20the%20Nirmaan%20demo%20and%20would%20like%20a%20free%20online%20demo" target="_blank" rel="noopener">Book a free online demo</a>
-          <a class="btn btn-line" href="mailto:tirthan@revanexus.com?subject=Nirmaan%20demo">Email me</a>
+          <a class="btn btn-glow" href="https://wa.me/917041024961?text=Hi%2C%20I%20saw%20the%20Nirmaan%20preview%20on%20revanexus.com%20and%20would%20like%20the%20full%20demo" target="_blank" rel="noopener">Book a free online demo</a>
+          <a class="btn btn-line" href="mailto:sales@revanexus.com?subject=Nirmaan%20demo">Email me</a>
         </div>
       </div>
     </article>
 
     <article class="demo-card" id="estatehub">
-      <video controls preload="metadata" playsinline poster="../assets/video/estatehub-demo.jpg">
-        <source src="../assets/video/estatehub-demo.mp4" type="video/mp4">
-      </video>
+      <div class="gifs">
+        <figure><img src="../assets/gif/estatehub-dashboard.gif" alt="EstateHub Live dashboard: occupancy, rent, overdue" loading="lazy"><figcaption>Live dashboard: occupancy, rent, overdue</figcaption></figure>
+        <figure><img src="../assets/gif/estatehub-cheques.gif" alt="EstateHub PDC cheques: deposit, clear, bounce" loading="lazy"><figcaption>PDC cheques: deposit, clear, bounce</figcaption></figure>
+        <a class="gif-cta" href="https://wa.me/971504216064?text=Hi%2C%20I%20saw%20the%20EstateHub%20preview%20on%20revanexus.com%20and%20would%20like%20the%20full%20demo" target="_blank" rel="noopener">💬 This is just a preview. Get the full live demo on WhatsApp →</a>
+      </div>
       <div>
         <span class="tag">Property &amp; leasing · UAE</span>
         <h2>EstateHub</h2>
@@ -116,17 +125,19 @@
           <li>A live dashboard and an AI assistant that answers from your data</li>
         </ul>
         <div class="cta">
-          <a class="btn btn-glow" href="https://wa.me/971504216064?text=Hi%20Tirthan%2C%20I%20watched%20the%20EstateHub%20demo%20and%20would%20like%20a%20free%20demo" target="_blank" rel="noopener">Book a free demo</a>
-          <a class="btn btn-line" href="mailto:tirthan@revanexus.com?subject=EstateHub%20demo">Email me</a>
+          <a class="btn btn-glow" href="https://wa.me/971504216064?text=Hi%2C%20I%20saw%20the%20EstateHub%20preview%20on%20revanexus.com%20and%20would%20like%20the%20full%20demo" target="_blank" rel="noopener">Book a free demo</a>
+          <a class="btn btn-line" href="mailto:sales@revanexus.com?subject=EstateHub%20demo">Email me</a>
         </div>
         <p class="demo-note">Based in Sharjah: demos at your office or online, including weekends.</p>
       </div>
     </article>
 
     <article class="demo-card" id="healthcare">
-      <video controls preload="metadata" playsinline poster="../assets/video/healthcare-demo.jpg">
-        <source src="../assets/video/healthcare-demo.mp4" type="video/mp4">
-      </video>
+      <div class="gifs">
+        <figure><img src="../assets/gif/healthcare-dashboard.gif" alt="Healthcare UAE Clinic dashboard: today, revenue, insurance" loading="lazy"><figcaption>Clinic dashboard: today, revenue, insurance</figcaption></figure>
+        <figure><img src="../assets/gif/healthcare-claims.gif" alt="Healthcare UAE Insurance & claims: paid, denied, owed" loading="lazy"><figcaption>Insurance & claims: paid, denied, owed</figcaption></figure>
+        <a class="gif-cta" href="https://wa.me/971504216064?text=Hi%2C%20I%20saw%20the%20Healthcare%20UAE%20preview%20on%20revanexus.com%20and%20would%20like%20the%20full%20demo" target="_blank" rel="noopener">💬 This is just a preview. Get the full live demo on WhatsApp →</a>
+      </div>
       <div>
         <span class="tag">Clinics &amp; medical centres · UAE</span>
         <h2>Healthcare UAE</h2>
@@ -138,17 +149,19 @@
           <li>Bilingual certificates, a clinic dashboard and an AI assistant that answers from your data</li>
         </ul>
         <div class="cta">
-          <a class="btn btn-glow" href="https://wa.me/971504216064?text=Hi%20Tirthan%2C%20I%20watched%20the%20Healthcare%20UAE%20demo%20and%20would%20like%20a%20free%20demo" target="_blank" rel="noopener">Book a free demo</a>
-          <a class="btn btn-line" href="mailto:tirthan@revanexus.com?subject=Healthcare%20UAE%20demo">Email me</a>
+          <a class="btn btn-glow" href="https://wa.me/971504216064?text=Hi%2C%20I%20saw%20the%20Healthcare%20UAE%20preview%20on%20revanexus.com%20and%20would%20like%20the%20full%20demo" target="_blank" rel="noopener">Book a free demo</a>
+          <a class="btn btn-line" href="mailto:sales@revanexus.com?subject=Healthcare%20UAE%20demo">Email me</a>
         </div>
         <p class="demo-note">Based in Sharjah: demos at your clinic or online.</p>
       </div>
     </article>
 
     <article class="demo-card" id="society-gate">
-      <video controls preload="metadata" playsinline poster="../assets/video/society-gate-demo.jpg">
-        <source src="../assets/video/society-gate-demo.mp4" type="video/mp4">
-      </video>
+      <div class="gifs">
+        <figure><img src="../assets/gif/society-dashboard.gif" alt="Society Gate Committee dashboard: live society numbers" loading="lazy"><figcaption>Committee dashboard: live society numbers</figcaption></figure>
+        <figure><img src="../assets/gif/society-gate-log.gif" alt="Society Gate Live gate activity: visitors and vehicles" loading="lazy"><figcaption>Live gate activity: visitors and vehicles</figcaption></figure>
+        <a class="gif-cta" href="https://wa.me/917041024961?text=Hi%2C%20I%20saw%20the%20Society%20Gate%20preview%20on%20revanexus.com%20and%20would%20like%20the%20full%20demo" target="_blank" rel="noopener">💬 This is just a preview. Get the full live demo on WhatsApp →</a>
+      </div>
       <div>
         <span class="tag">Housing societies</span>
         <h2>Society Gate</h2>
@@ -160,8 +173,8 @@
           <li>A committee dashboard and an AI assistant for the society's own data</li>
         </ul>
         <div class="cta">
-          <a class="btn btn-glow" href="https://wa.me/917041024961?text=Hi%20Tirthan%2C%20I%20watched%20the%20Society%20Gate%20demo%20and%20would%20like%20a%20free%20online%20demo" target="_blank" rel="noopener">Book a free online demo</a>
-          <a class="btn btn-line" href="mailto:tirthan@revanexus.com?subject=Society%20Gate%20demo">Email me</a>
+          <a class="btn btn-glow" href="https://wa.me/917041024961?text=Hi%2C%20I%20saw%20the%20Society%20Gate%20preview%20on%20revanexus.com%20and%20would%20like%20the%20full%20demo" target="_blank" rel="noopener">Book a free online demo</a>
+          <a class="btn btn-line" href="mailto:sales@revanexus.com?subject=Society%20Gate%20demo">Email me</a>
         </div>
       </div>
     </article>
@@ -172,7 +185,7 @@
 <footer class="demo-foot">
   <div class="wrap">
     <p>RevaNexus Technologies · ERPNext &amp; Frappe solutions · India &amp; UAE</p>
-    <p><a href="../">revanexus.com</a> · <a href="mailto:tirthan@revanexus.com">tirthan@revanexus.com</a> · India +91 70410 24961 · UAE +971 50 421 6064</p>
+    <p><a href="../">revanexus.com</a> · <a href="mailto:sales@revanexus.com">sales@revanexus.com</a> · India +91 70410 24961 · UAE +971 50 421 6064</p>
   </div>
 </footer>
 </body>
